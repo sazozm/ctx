@@ -1,0 +1,39 @@
+[[contexts]]
+name = "solara"
+files = [
+    "solara/**/*.rs",
+    "solara/Cargo.toml",
+    "solara/config/config.toml",
+    "modules/features/solara.nix",
+]
+description = "The adaptive desktop copilot"
+
+[[contexts]]
+name = "mnemos"
+files = [
+    "mnemos/**/*.rs",
+    "mnemos/Cargo.toml",
+    "modules/features/mnemos.nix",
+]
+description = "Note capture and recall"
+
+[[contexts]]
+name = "wm"
+files = [
+    "modules/features/mango.nix",
+    "modules/features/serpantinum.nix",
+    "modules/desktop/which-key.nix",
+    "modules/desktop/umbriel.nix",
+]
+description = "mango / Serpantinum / which-key"
+
+[[contexts]]
+name = "nixos"
+files = [
+    "flake.nix",
+    "modules/options.nix",
+    "modules/preferences.nix",
+    "modules/home/default.nix",
+    "home/user/fish.nix",
+]
+description = "Top-level flake and shared options"
