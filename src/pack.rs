@@ -16,9 +16,7 @@ struct PackState {
 
 fn hash_file(path: &Path) -> String {
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    std::fs::read(path)
-        .unwrap_or_default()
-        .hash(&mut hasher);
+    std::fs::read(path).unwrap_or_default().hash(&mut hasher);
     format!("{:016x}", hasher.finish())
 }
 

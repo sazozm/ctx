@@ -208,8 +208,15 @@ fn walkdir(root: &Path) -> Result<Vec<PathBuf>> {
             if path.is_dir() {
                 if matches!(
                     name.as_str(),
-                    ".git" | "target" | "node_modules" | ".direnv" | "result"
-                    | "__pycache__" | "build" | "CMakeFiles" | ".cache"
+                    ".git"
+                        | "target"
+                        | "node_modules"
+                        | ".direnv"
+                        | "result"
+                        | "__pycache__"
+                        | "build"
+                        | "CMakeFiles"
+                        | ".cache"
                 ) || name.starts_with('.')
                 {
                     continue;

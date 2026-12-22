@@ -37,7 +37,8 @@ fn fish_history_counts() -> HashMap<String, usize> {
         };
         for line in raw.lines().filter(|l| l.starts_with("- cmd:")) {
             for word in line.split_whitespace() {
-                let clean = word.trim_matches(|c: char| !c.is_alphanumeric() && c != '_' && c != '-');
+                let clean =
+                    word.trim_matches(|c: char| !c.is_alphanumeric() && c != '_' && c != '-');
                 if clean.len() >= 3 {
                     *counts.entry(clean.to_lowercase()).or_default() += 1;
                 }

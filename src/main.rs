@@ -11,7 +11,11 @@ use std::path::PathBuf;
 use std::process::Command as Process;
 
 #[derive(Parser, Debug)]
-#[command(name = "ctx", version = "0.1.0", about = "Pack the right files into an AI context")]
+#[command(
+    name = "ctx",
+    version = "0.1.0",
+    about = "Pack the right files into an AI context"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -137,7 +141,12 @@ fn real_main() -> Result<()> {
             let (text, used, included) = pack::build(&files, budget, cfg.line_numbers);
             if let Some(path) = out {
                 std::fs::write(&path, &text)?;
-                println!("wrote {} ({} files, ~{} tokens)", path.display(), included, used);
+                println!(
+                    "wrote {} ({} files, ~{} tokens)",
+                    path.display(),
+                    included,
+                    used
+                );
             } else {
                 print!("{text}");
             }
@@ -145,7 +154,10 @@ fn real_main() -> Result<()> {
             if cfg.clipboard && !no_clip {
                 eprintln!("ctx: {included} files, ~{used} tokens → clipboard");
             } else {
-                eprintln!("ctx: {included} files, ~{used} tokens → {}", pack::last_text_path().display());
+                eprintln!(
+                    "ctx: {included} files, ~{used} tokens → {}",
+                    pack::last_text_path().display()
+                );
             }
             Ok(())
         }
@@ -161,7 +173,11 @@ fn real_main() -> Result<()> {
         }
         Command::Doctor => {
             for root in &cfg.roots {
-                println!("root {:55} {}", root.display(), if root.exists() { "ok" } else { "missing" });
+                println!(
+                    "root {:55} {}",
+                    root.display(),
+                    if root.exists() { "ok" } else { "missing" }
+                );
             }
             for def in &cfg.contexts {
                 let files = config::resolve_files(&cfg, &def.files);
@@ -207,11 +223,15 @@ mod tests {
     #[test]
     fn cli_parses_pack_and_find() {
         assert!(matches!(
-            Cli::try_parse_from(["ctx", "pack", "solara", "--no-clip"]).unwrap().command,
+            Cli::try_parse_from(["ctx", "pack", "solara", "--no-clip"])
+                .unwrap()
+                .command,
             Command::Pack { .. }
         ));
         assert!(matches!(
-            Cli::try_parse_from(["ctx", "find", "mango", "bind"]).unwrap().command,
+            Cli::try_parse_from(["ctx", "find", "mango", "bind"])
+                .unwrap()
+                .command,
             Command::Find { .. }
         ));
     }
